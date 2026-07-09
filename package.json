@@ -1,7 +1,35 @@
 {
-  "name": "fusion-starter",
-  "private": true,
+  "name": "immigration-ai-assistant",
+  "version": "1.0.0",
+  "description": "AI-powered document extraction and immigration form automation using GPT-4 Vision",
+  "long_description": "Full-stack application that leverages OpenAI's GPT-4 Vision to extract data from immigration documents (passports, visas, travel documents) and automatically generate U.S. immigration forms (I-129, I-130, etc.) with enterprise security, compliance, and audit logging.",
+  "keywords": [
+    "immigration",
+    "ai",
+    "gpt-4-vision",
+    "document-extraction",
+    "form-automation",
+    "i-129",
+    "i-130",
+    "legal-tech",
+    "typescript",
+    "react",
+    "nodejs"
+  ],
+  "author": "Hamad Ali Khan <Hamadalikhan8770@gmail.com>",
+  "license": "MIT",
+  "private": false,
   "type": "module",
+  "main": "dist/server/node-build.mjs",
+  "homepage": "https://github.com/hamadalikhan8770/AI-imegration-audit-",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/hamadalikhan8770/AI-imegration-audit-.git"
+  },
+  "bugs": {
+    "url": "https://github.com/hamadalikhan8770/AI-imegration-audit-/issues",
+    "email": "support@immigrationai.com"
+  },
   "scripts": {
     "dev": "vite",
     "build": "npm run build:client && npm run build:server",
@@ -9,8 +37,21 @@
     "build:server": "vite build --config vite.config.server.ts",
     "start": "node dist/server/node-build.mjs",
     "test": "vitest --run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest --run --coverage",
     "format.fix": "prettier --write .",
-    "typecheck": "tsc"
+    "format.check": "prettier --check .",
+    "typecheck": "tsc",
+    "lint": "tsc --noEmit",
+    "db:migrate": "prisma migrate dev",
+    "db:generate": "prisma generate",
+    "db:push": "prisma db push",
+    "db:seed": "prisma db seed",
+    "db:studio": "prisma studio",
+    "docker:build": "docker build -t immigration-ai .",
+    "docker:up": "docker-compose up -d",
+    "docker:down": "docker-compose down",
+    "prepack": "npm run build && npm run typecheck"
   },
   "dependencies": {
     "@prisma/client": "^5.8.0",
@@ -108,6 +149,10 @@
     "vitest": "^4.1.0"
   },
   "packageManager": "pnpm@10.14.0+sha512.ad27a79641b49c3e481a16a805baa71817a04bbe06a38d17e60e2eaee83f6a146c6a688125f5792e48dd5ba30e7da52a5cda4c3992b9ccf333f9ce223af84748",
+  "engines": {
+    "node": ">=22.0.0",
+    "pnpm": ">=10.14.0"
+  },
   "pkg": {
     "assets": [
       "dist/spa/*"
